@@ -42,6 +42,14 @@ Comma-separated list of usernames or aliases to assign the password to; must hav
 
 Number of characters in the generated password; valid values are between 20 and 1000. Default value is 20.
 
+# flags.no-prompt.summary
+
+Suppress the warning about future confirmation before displaying passwords in plaintext.
+
+# warning.passwordConfirmation
+
+Starting on 2027-04-30, this command will require confirmation before displaying generated passwords in plaintext. Use --no-prompt to skip this future confirmation or --json for JSON output. No confirmation is required yet.
+
 # flags.complexity.summary
 
 Level of password complexity or strength; the higher the value, the stronger the password.

@@ -16,11 +16,12 @@
 
 import { Connection, Messages, User } from '@salesforce/core';
 import { MockTestOrgData, TestContext } from '@salesforce/core/testSetup';
-import { stubSfCommandUx } from '@salesforce/sf-plugins-core';
+import { stubPrompter, stubSfCommandUx } from '@salesforce/sf-plugins-core';
 import { assert, expect } from 'chai';
 // dirty import to stub something we don't want to export from sfdx-core
 import { SecureBuffer } from '../../../node_modules/@salesforce/core/lib/crypto/secureBuffer.js';
 import { PasswordData, GenerateUserPasswordCommand } from '../../../src/commands/org/generate/password.js';
+import { ForceUserPasswordGenerateCommand } from '../../../src/commands/force/user/password/generate.js';
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/plugin-user', 'password.generate');
@@ -51,6 +52,72 @@ describe('org:generate:password', () => {
     }
 
     $$.stubAliases({ testAlias: 'testUser1@test.com' });
+  }
+
+  for (const command of [GenerateUserPasswordCommand, ForceUserPasswordGenerateCommand]) {
+    describe(`${command.name} password warning`, () => {
+      it('warns once about confirmation beginning 2027-04-30 in ordinary text output', async () => {
+        await prepareStubs();
+        const uxStubs = stubSfCommandUx($$.SANDBOX);
+        const prompterStubs = stubPrompter($$.SANDBOX);
+
+        const result = await command.run(['--on-behalf-of', 'testUser1@test.com', 'testUser2@test.com']);
+
+        expect(result).to.deep.equal([
+          { username: 'testUser1@test.com', password: 'abc' },
+          { username: 'testUser2@test.com', password: 'abc' },
+        ]);
+        const warnings = uxStubs.warn.args
+          .flat()
+          .filter((warning) => typeof warning !== 'string' || !warning.includes('deprecated'));
+        expect(warnings).to.have.length(1);
+        expect(warnings[0]).to.include('2027-04-30');
+        expect(warnings[0]).to.include('confirmation');
+        expect(warnings[0]).to.include('plaintext');
+        expect(warnings[0]).to.include('--no-prompt');
+        expect(warnings[0]).to.include('--json');
+        expect(uxStubs.log.args.flat().join('\n')).to.include('Successfully set the password "abc"');
+        expect(prompterStubs.confirm.called).to.equal(false);
+      });
+
+      for (const mode of ['--no-prompt', '--json', 'SF_CONTENT_TYPE']) {
+        it(`suppresses the password warning with ${mode}`, async () => {
+          await prepareStubs();
+          const uxStubs = stubSfCommandUx($$.SANDBOX);
+          const prompterStubs = stubPrompter($$.SANDBOX);
+          const originalContentType = process.env.SF_CONTENT_TYPE;
+          if (mode === 'SF_CONTENT_TYPE') {
+            process.env.SF_CONTENT_TYPE = 'json';
+          }
+
+          let result;
+          try {
+            result = await command.run(mode === 'SF_CONTENT_TYPE' ? [] : [mode]);
+          } finally {
+            if (originalContentType === undefined) {
+              delete process.env.SF_CONTENT_TYPE;
+            } else {
+              process.env.SF_CONTENT_TYPE = originalContentType;
+            }
+          }
+
+          expect(result).to.deep.equal({ username: testOrg.username, password: 'abc' });
+          const warnings = uxStubs.warn.args.flat();
+          expect(
+            warnings.filter((warning) => typeof warning !== 'string' || !warning.includes('deprecated'))
+          ).to.have.length(0);
+          if (command === ForceUserPasswordGenerateCommand) {
+            expect(warnings.some((warning) => typeof warning === 'string' && warning.includes('deprecated'))).to.equal(
+              true
+            );
+          }
+          expect(prompterStubs.confirm.called).to.equal(false);
+          if (mode === '--no-prompt') {
+            expect(uxStubs.log.args.flat().join('\n')).to.include('Successfully set the password "abc"');
+          }
+        });
+      }
+    });
   }
 
   it('should generate a new password for the user', async () => {
@@ -160,8 +227,7 @@ describe('org:generate:password', () => {
         'complexity 4 passwords have symbols'
       );
       const warnCalls = uxStubs.warn.args.flat();
-      expect(warnCalls).to.have.length(1, 'only the password security warning expected');
-      expect(warnCalls[0]).to.include('password');
+      expect(warnCalls).to.have.length(0, 'no password warning expected in JSON mode');
     });
   });
 

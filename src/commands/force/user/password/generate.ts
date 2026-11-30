@@ -33,6 +33,9 @@ export class ForceUserPasswordGenerateCommand extends UserPasswordGenerateBaseCo
   };
   public static readonly hidden = true;
   public static readonly flags = {
+    'no-prompt': Flags.boolean({
+      summary: messages.getMessage('flags.no-prompt.summary'),
+    }),
     'on-behalf-of': arrayWithDeprecation({
       aliases: ['onbehalfof'],
       deprecateAliases: true,
@@ -71,6 +74,7 @@ export class ForceUserPasswordGenerateCommand extends UserPasswordGenerateBaseCo
       usernames: ensureArray(flags['on-behalf-of'] ?? flags['target-org'].getUsername()),
       length: flags.length,
       complexity: flags.complexity,
+      noPrompt: flags['no-prompt'],
       conn: flags['target-org'].getConnection(flags['api-version']),
     });
   }

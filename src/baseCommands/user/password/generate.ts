@@ -20,7 +20,6 @@ import { AuthInfo, Connection, Messages, Org, SfError, StateAggregator, User } f
 
 Messages.importMessagesDirectoryFromMetaUrl(import.meta.url);
 const messages = Messages.loadMessages('@salesforce/plugin-user', 'password.generate');
-const secretsMessages = Messages.loadMessages('@salesforce/plugin-user', 'secrets-redacted');
 
 export type PasswordData = {
   username?: string;
@@ -34,9 +33,10 @@ export type GenerateInput = {
   conn: Connection;
   length: number;
   complexity: number;
+  noPrompt?: boolean;
 };
 export abstract class UserPasswordGenerateBaseCommand extends SfCommand<GenerateResult> {
-  public async generate({ usernames, conn, length, complexity }: GenerateInput): Promise<GenerateResult> {
+  public async generate({ usernames, conn, length, complexity, noPrompt }: GenerateInput): Promise<GenerateResult> {
     const passwordData: PasswordData[] = [];
     // sequentially to avoid auth file collisions until configFile if safer
     /* eslint-disable no-await-in-loop */
@@ -91,7 +91,9 @@ export abstract class UserPasswordGenerateBaseCommand extends SfCommand<Generate
     }
     /* eslint-enable no-await-in-loop */
 
-    this.warn(secretsMessages.getMessage('warning.passwordGenerated'));
+    if (!noPrompt && !this.jsonEnabled()) {
+      this.warn(messages.getMessage('warning.passwordConfirmation'));
+    }
     this.print(passwordData);
 
     return passwordData.length === 1 ? passwordData[0] : passwordData;

@@ -32,6 +32,9 @@ export class GenerateUserPasswordCommand extends UserPasswordGenerateBaseCommand
   public static readonly description = messages.getMessage('description');
   public static readonly examples = messages.getMessages('examples');
   public static readonly flags = {
+    'no-prompt': Flags.boolean({
+      summary: messages.getMessage('flags.no-prompt.summary'),
+    }),
     'on-behalf-of': Flags.string({
       aliases: ['onbehalfof'],
       deprecateAliases: true,
@@ -71,6 +74,7 @@ export class GenerateUserPasswordCommand extends UserPasswordGenerateBaseCommand
       usernames: ensureArray(flags['on-behalf-of'] ?? flags['target-org'].getUsername()),
       length,
       complexity,
+      noPrompt: flags['no-prompt'],
       conn: flags['target-org'].getConnection(flags['api-version']),
     });
   }
