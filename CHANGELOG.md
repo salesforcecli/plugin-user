@@ -1,3 +1,9 @@
+# [6.1.0](https://github.com/salesforcecli/plugin-user/compare/6.0.13...6.1.0) (2026-12-03)
+
+### Features
+
+- warn about upcoming password display confirmation ([3a107af](https://github.com/salesforcecli/plugin-user/commit/3a107af8f1d3af6b7f852ed8ed557a34b082843c))
+
 ## [6.0.13](https://github.com/salesforcecli/plugin-user/compare/6.0.12...6.0.13) (2026-11-09)
 
 ### Bug Fixes
