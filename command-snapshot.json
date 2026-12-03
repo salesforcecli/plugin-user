@@ -4,7 +4,17 @@
     "command": "force:user:password:generate",
     "flagAliases": ["apiversion", "onbehalfof", "targetusername"],
     "flagChars": ["c", "l", "o", "u"],
-    "flags": ["api-version", "complexity", "flags-dir", "json", "length", "loglevel", "on-behalf-of", "target-org"],
+    "flags": [
+      "api-version",
+      "complexity",
+      "flags-dir",
+      "json",
+      "length",
+      "loglevel",
+      "no-prompt",
+      "on-behalf-of",
+      "target-org"
+    ],
     "plugin": "@salesforce/plugin-user"
   },
   {
@@ -69,7 +79,7 @@
     "command": "org:generate:password",
     "flagAliases": ["onbehalfof"],
     "flagChars": ["b", "c", "l", "o"],
-    "flags": ["api-version", "complexity", "flags-dir", "json", "length", "on-behalf-of", "target-org"],
+    "flags": ["api-version", "complexity", "flags-dir", "json", "length", "no-prompt", "on-behalf-of", "target-org"],
     "plugin": "@salesforce/plugin-user"
   },
   {
