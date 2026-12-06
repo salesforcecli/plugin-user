@@ -1,3 +1,9 @@
+## [6.1.3](https://github.com/salesforcecli/plugin-user/compare/6.1.2...6.1.3) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump ws from 8.21.0 to 8.23.1 ([deee555](https://github.com/salesforcecli/plugin-user/commit/deee555573304c3c692d68f55b607d86ddf5d48f))
+
 ## [6.1.2](https://github.com/salesforcecli/plugin-user/compare/6.1.1...6.1.2) (2026-12-06)
 
 ### Bug Fixes
