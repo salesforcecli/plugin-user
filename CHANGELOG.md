@@ -1,3 +1,9 @@
+## [6.1.1](https://github.com/salesforcecli/plugin-user/compare/6.1.0...6.1.1) (2026-12-06)
+
+### Bug Fixes
+
+- **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([768988f](https://github.com/salesforcecli/plugin-user/commit/768988f4bda415215b0d47b07863a5bdc2590292))
+
 # [6.1.0](https://github.com/salesforcecli/plugin-user/compare/6.0.13...6.1.0) (2026-12-03)
 
 ### Features
