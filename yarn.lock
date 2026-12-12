@@ -1251,7 +1251,7 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@oclif/core@^5.0.0", "@oclif/core@^5.1.11", "@oclif/core@^5.1.12", "@oclif/core@^5.1.15":
+"@oclif/core@^5.0.0", "@oclif/core@^5.1.12", "@oclif/core@^5.1.15":
   version "5.1.15"
   resolved "https://registry.yarnpkg.com/@oclif/core/-/core-5.1.15.tgz#498176e1027ff9f9dfd9ced951178872454eece3"
   integrity sha512-Zf0yyME+Nsw32WAIBqkUz26dmLKRnE0yfDpvZnAH2XBdw+tONV1k7ZtHTWDhFTRZ2ZqpbPkxSmnE4zCaDrx79w==
@@ -1487,12 +1487,12 @@
   dependencies:
     "@salesforce/ts-types" "^3.2.4"
 
-"@salesforce/plugin-command-reference@^3.1.163":
-  version "3.1.163"
-  resolved "https://registry.yarnpkg.com/@salesforce/plugin-command-reference/-/plugin-command-reference-3.1.163.tgz#db7a44c09d6e998b00706d379650adb0249a1c15"
-  integrity sha512-anq392VEiME7XH7tyNi78yfSWDsKyJjgNXqY4CsMJbiR2Cy0i0MEjX2OUnihCFCDlFvFEYxnVBF/ztQJRLrbzA==
+"@salesforce/plugin-command-reference@^3.1.167":
+  version "3.1.167"
+  resolved "https://registry.yarnpkg.com/@salesforce/plugin-command-reference/-/plugin-command-reference-3.1.167.tgz#d8abee73096ee21bd30ceeb30d3a1ec255fc24c0"
+  integrity sha512-DJqTD1GLWRrhpwq+kGGL2pjywHFaCgo3w8SN+cGMwA8aUZAPCQGUGzk3iY1hdfLQdHNLxj767id5VBf5kyE2eA==
   dependencies:
-    "@oclif/core" "^5.1.11"
+    "@oclif/core" "^5.1.15"
     "@salesforce/core" "^9.6.0"
     "@salesforce/kit" "^4.0.10"
     "@salesforce/sf-plugins-core" "^13.0.9"
