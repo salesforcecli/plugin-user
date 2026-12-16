@@ -1,3 +1,9 @@
+## [6.1.6](https://github.com/salesforcecli/plugin-user/compare/6.1.5...6.1.6) (2026-12-16)
+
+### Bug Fixes
+
+- **deps:** bump semver from 5.7.2 to 5.7.3 ([3e5e59c](https://github.com/salesforcecli/plugin-user/commit/3e5e59c52a4099dc6682f4bb5248efcf69b29627))
+
 ## [6.1.5](https://github.com/salesforcecli/plugin-user/compare/6.1.4...6.1.5) (2026-12-13)
 
 ### Bug Fixes
