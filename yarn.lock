@@ -1251,10 +1251,10 @@
     "@nodelib/fs.scandir" "2.1.5"
     fastq "^1.6.0"
 
-"@oclif/core@^5.0.0", "@oclif/core@^5.1.14", "@oclif/core@^5.1.15":
-  version "5.1.17"
-  resolved "https://registry.yarnpkg.com/@oclif/core/-/core-5.1.17.tgz#0adf294475ac7587d6ee26cd42215771abb731f4"
-  integrity sha512-1uljF/F9RWNe1ZM+KKTUzIGmLmfhrfMFw39ZV6OFKKGRIil9HavTlbknhyOw63lGWxdwgEnlcVJlJqF/g9CJ0Q==
+"@oclif/core@^5.0.0", "@oclif/core@^5.1.14", "@oclif/core@^5.1.15", "@oclif/core@^5.1.18":
+  version "5.1.18"
+  resolved "https://registry.yarnpkg.com/@oclif/core/-/core-5.1.18.tgz#808caf87e5d8feacf4aa239351ef6a1cd5031c35"
+  integrity sha512-+xOC24L+EkmOD6dag7+8YVwg3gBZMLwGfy5AvUB8u3tCyAy1y4oeg0xRczAHbNHeLdGLhmQNnDX5oBP6a7UHKg==
   dependencies:
     ansi-escapes "^4.3.2"
     ansis "^3.17.0"
@@ -4955,15 +4955,7 @@ minimatch@^10.2.2, minimatch@^10.2.5:
   dependencies:
     brace-expansion "^5.0.8"
 
-minimatch@^11.0.1, minimatch@^11.0.5, "minimatch@^9.0.3 || ^10.1.2 || ^11.0.1":
-  version "11.0.10"
-  resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.10.tgz#082ab490cc2f93849ecd04eed8175060fdd7c5c8"
-  integrity sha512-L3/cjhQ5E6lft0VCp/2mO3Ic74RnutKy3rz7iGwp/6w1hKcO262g2rbfacFyw6eBig5OdI0nu5PpuA0/WQs9Tw==
-  dependencies:
-    "@isaacs/nonrecursive-glob-match" "^1.1.0"
-    brace-expansion "^5.0.12"
-
-minimatch@^11.0.10:
+minimatch@^11.0.1, minimatch@^11.0.10, minimatch@^11.0.5, "minimatch@^9.0.3 || ^10.1.2 || ^11.0.1":
   version "11.0.12"
   resolved "https://registry.yarnpkg.com/minimatch/-/minimatch-11.0.12.tgz#39457022d518aa122861b4506288d7b26ea63eaa"
   integrity sha512-dGyog28vhmnAFXZovYZ1g2HRZoWBXiVSkNSttBGkPU/1u33JN7ZX/iY+xsXbrDcTkkFfeG9kLrJ89IuHZvoxRg==
