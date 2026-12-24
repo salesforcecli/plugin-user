@@ -1,3 +1,9 @@
+## [6.1.7](https://github.com/salesforcecli/plugin-user/compare/6.1.6...6.1.7) (2026-12-24)
+
+### Bug Fixes
+
+- **deps:** bump http-cache-semantics from 4.2.0 to 4.3.0 ([5ff80dd](https://github.com/salesforcecli/plugin-user/commit/5ff80dd19ae1fdc97114a2f3926e3886f5dd68ea))
+
 ## [6.1.6](https://github.com/salesforcecli/plugin-user/compare/6.1.5...6.1.6) (2026-12-16)
 
 ### Bug Fixes
