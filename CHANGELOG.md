@@ -1,3 +1,9 @@
+## [6.1.8](https://github.com/salesforcecli/plugin-user/compare/6.1.7...6.1.8) (2026-12-27)
+
+### Bug Fixes
+
+- **deps:** bump @salesforce/core from 9.6.6 to 9.8.3 ([9884514](https://github.com/salesforcecli/plugin-user/commit/98845143ad749f71fb196816362c67090a2780b3))
+
 ## [6.1.7](https://github.com/salesforcecli/plugin-user/compare/6.1.6...6.1.7) (2026-12-24)
 
 ### Bug Fixes
