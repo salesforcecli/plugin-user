@@ -1,3 +1,9 @@
+## [6.1.10](https://github.com/salesforcecli/plugin-user/compare/6.1.9...6.1.10) (2027-01-01)
+
+### Bug Fixes
+
+- **deps:** bump @isaacs/nonrecursive-glob-match from 1.1.9 to 1.1.15 ([9222c11](https://github.com/salesforcecli/plugin-user/commit/9222c11f2845cf44c2efec02b69b78b1373e5ced))
+
 ## [6.1.9](https://github.com/salesforcecli/plugin-user/compare/6.1.8...6.1.9) (2026-12-27)
 
 ### Bug Fixes
